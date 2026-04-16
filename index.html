@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Fast Mold Testing — Full Technical SEO Audit</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--sg-coral:#FF52E5;--sg-rose:#D63CC0;
+--sg-gradient:linear-gradient(135deg,#FDDE3C 0%,#FF52E5 100%);
+--bg-base:#F8F8F8;--bg-surface:#FFFFFF;--bg-elevated:#F0F0F2;
+--text-primary:#0A0A0A;--text-secondary:#4A5568;--text-muted:#9CA3AF;
+--border-subtle:rgba(0,0,0,.08);
+--color-green:#22C55E;--color-red:#EF4444;--color-orange:#F97316;--color-blue:#3B82F6;--color-cyan:#06B6D4;--color-yellow:#EAB308;
+--sidebar-w:260px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',sans-serif;background:var(--bg-base);color:var(--text-primary);line-height:1.6;margin-left:var(--sidebar-w)}
+.g{background:var(--sg-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* Progress bar */
+.progress-bar{position:fixed;top:0;left:var(--sidebar-w);right:0;height:3px;background:var(--bg-elevated);z-index:100}
+.progress-fill{height:100%;width:0;background:var(--sg-gradient);transition:width .1s}
+
+/* Sidebar */
+.sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:#0A0A0A;color:#fff;overflow-y:auto;z-index:90;padding:24px 0}
+.sb-brand{padding:0 20px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-brand span{display:block;color:var(--sg-coral);font-weight:600;font-size:14px;margin-top:12px}
+.sb-brand small{display:block;color:rgba(255,255,255,.4);font-size:11px;margin-top:2px}
+.sb-sec{padding:16px 0}
+.sec-link{display:flex;align-items:center;gap:10px;padding:8px 20px;color:rgba(255,255,255,.55);text-decoration:none;font-size:13px;font-weight:500;transition:all .15s;border-left:3px solid transparent}
+.sec-link:hover{color:#fff;background:rgba(255,255,255,.03)}
+.sec-link.active{color:#fff;background:rgba(255,255,255,.05);border-left-color:var(--sg-coral)}
+.sec-num{font-size:10px;font-weight:700;color:var(--sg-coral);min-width:18px}
+.sb-sub{list-style:none;padding:0}
+.sb-sub li a{display:block;padding:4px 20px 4px 48px;color:rgba(255,255,255,.35);text-decoration:none;font-size:12px;transition:color .15s}
+.sb-sub li a:hover{color:rgba(255,255,255,.7)}
+
+/* Hamburger */
+.hamburger{display:none;position:fixed;top:12px;left:12px;z-index:101;background:#0A0A0A;border:none;border-radius:8px;padding:10px;cursor:pointer}
+.hamburger span{display:block;width:20px;height:2px;background:#fff;margin:4px 0;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:89}
+.sidebar-overlay.open{display:block}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0A0A0A,#1a1a2e,#16213e);color:#fff;padding:80px 48px 64px;min-height:420px;display:flex;align-items:center}
+.hero-content{max-width:900px}
+.hero-badge{display:inline-block;padding:6px 16px;background:var(--sg-gradient);color:#0A0A0A;font-size:12px;font-weight:700;border-radius:100px;margin-bottom:20px;text-transform:uppercase;letter-spacing:.5px}
+.hero h1{font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1.15;margin-bottom:16px}
+.hero .sub{font-size:18px;color:rgba(255,255,255,.7);max-width:600px;line-height:1.5}
+.hero .date{font-size:13px;color:rgba(255,255,255,.4);margin-top:16px}
+.hero-stats{display:flex;gap:32px;margin-top:32px;flex-wrap:wrap}
+.hero-stat .num{font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1}
+.hero-stat .label{font-size:12px;color:rgba(255,255,255,.5);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+/* Main */
+.main-content{min-height:100vh}
+
+/* Sections */
+.s{padding:64px 48px;border-bottom:1px solid var(--border-subtle)}
+.c{max-width:960px;margin:0 auto}
+.sl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:8px}
+.st{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.2;margin-bottom:8px}
+.ss{color:var(--text-secondary);font-size:15px;margin-bottom:32px}
+
+/* Stat cards */
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:24px 0}
+.kc{background:var(--bg-surface);border-radius:12px;padding:20px;box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05);position:relative;overflow:hidden}
+.kc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sg-gradient)}
+.kc .lb{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.kc .vl{font-size:clamp(20px,2.5vw,28px);font-weight:800;white-space:nowrap;margin:6px 0 4px;font-family:ui-monospace,'Cascadia Code',monospace}
+.kc .nt{font-size:11px;color:var(--text-muted)}
+
+/* Tables */
+.tw{overflow-x:auto;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05);margin:24px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead{background:#0A0A0A}
+th{color:#fff;text-align:left;padding:12px 16px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+td{padding:10px 16px;border-bottom:1px solid var(--border-subtle)}
+tbody tr:nth-child(even){background:var(--bg-base)}
+.n{text-align:right;font-family:ui-monospace,'Cascadia Code',monospace}
+
+/* Callout boxes */
+.co{display:flex;gap:14px;padding:16px 20px;border-radius:10px;background:var(--bg-surface);border-left:4px solid;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.co--d{border-left-color:var(--color-red)}
+.co--w{border-left-color:var(--color-orange)}
+.co--i{border-left-color:var(--color-blue)}
+.co--ok{border-left-color:var(--color-green)}
+.co .ic{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;margin-top:2px}
+.co--d .ic{background:rgba(239,68,68,.1);color:var(--color-red)}
+.co--w .ic{background:rgba(249,115,22,.1);color:var(--color-orange)}
+.co--i .ic{background:rgba(59,130,246,.1);color:var(--color-blue)}
+.co--ok .ic{background:rgba(34,197,94,.1);color:var(--color-green)}
+.co h4{margin:0 0 6px;line-height:1.4;font-size:15px}
+.co p{font-size:13px;color:var(--text-secondary);margin:0}
+.co p:last-child{margin-bottom:0}
+
+/* Tags */
+.tag{display:inline-block;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.3px}
+.tag-r{background:rgba(239,68,68,.1);color:var(--color-red)}
+.tag-o{background:rgba(249,115,22,.1);color:var(--color-orange)}
+.tag-g{background:rgba(34,197,94,.1);color:var(--color-green)}
+.tag-b{background:rgba(59,130,246,.1);color:var(--color-blue)}
+.tag-p{background:rgba(255,82,229,.1);color:var(--sg-coral)}
+
+/* Score bar */
+.sb{height:8px;background:var(--bg-elevated);border-radius:100px;overflow:hidden;margin:8px 0}
+.sb div{height:100%;border-radius:100px;transition:width .5s}
+
+/* Two-col grid */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
+
+/* Cards */
+.cd{background:var(--bg-surface);border-radius:12px;padding:24px;box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+.cd h4{font-size:16px;font-weight:700;margin:0 0 8px}
+.cd p{font-size:14px;color:var(--text-secondary);margin:0}
+.cd--hl{border:2px solid var(--sg-coral)}
+
+/* Score circle */
+.score-circle{width:120px;height:120px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 16px}
+.score-circle .score-val{font-size:42px;font-weight:800;line-height:1}
+.score-circle .score-max{font-size:14px;color:var(--text-muted);font-weight:500}
+
+/* Divider */
+.dv{text-align:center;padding:48px 24px;background:var(--bg-base)}
+.dv h2{font-size:28px;font-weight:800}
+.dv p{color:var(--text-secondary);font-size:15px;margin-top:8px}
+
+/* Footer */
+.foot{background:#0A0A0A;color:#fff;padding:48px 24px;text-align:center;border-top:none}
+.foot p{color:rgba(255,255,255,.4);font-size:13px;margin:6px 0}
+
+/* Built by section */
+.built-by{background:var(--bg-base);padding:64px 24px;text-align:center}
+.built-by h2{font-size:24px;font-weight:800;margin:16px 0 8px}
+.built-by .bb-sub{color:var(--text-muted);font-size:14px}
+.built-by .bb-desc{color:var(--text-secondary);font-size:15px;max-width:600px;margin:16px auto 32px;line-height:1.6}
+.bb-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin:24px 0 40px}
+.bb-stat{text-align:center}
+.bb-stat .bv{font-size:24px;font-weight:800}
+.bb-stat .bl{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.bb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:700px;margin:0 auto}
+.bb-card{background:var(--bg-surface);border-radius:12px;padding:20px;text-align:left;box-shadow:0 2px 4px rgba(0,0,0,.06)}
+.bb-card h4{font-size:14px;font-weight:700;margin:0 0 6px}
+.bb-card p{font-size:13px;color:var(--text-secondary);margin:0}
+
+/* Fade in */
+.fade-in{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.fade-in.visible{opacity:1;transform:none}
+
+/* Back to top */
+.back-to-top{display:block;text-align:center;padding:32px;color:var(--sg-coral);text-decoration:none;font-weight:600;font-size:14px}
+
+/* Responsive */
+@media(max-width:1024px){
+  .sidebar{transform:translateX(-100%);transition:transform .3s}
+  .sidebar.open{transform:translateX(0)}
+  .hamburger{display:block}
+  body{margin-left:0}
+  .progress-bar{left:0}
+}
+@media(max-width:768px){
+  .hero{padding:60px 24px 48px}
+  .s{padding:40px 24px}
+  .tw{border-radius:0;margin-left:-24px;margin-right:-24px}
+  .kg{grid-template-columns:repeat(2,1fr)}
+  .bb-grid{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .kg{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{flex-direction:column;gap:16px}
+}
+@media(max-width:400px){
+  .hero{padding:48px 16px 36px}
+  .s{padding:32px 16px}
+  .kg{grid-template-columns:1fr}
+}
+@media print{
+  .sidebar,.hamburger,.progress-bar,.sidebar-overlay{display:none!important}
+  body{margin-left:0;background:#fff}
+  .s{box-shadow:none;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<button class="hamburger" aria-label="Toggle navigation">
+  <span></span><span></span><span></span>
+</button>
+<div class="sidebar-overlay"></div>
+<div class="progress-bar"><div class="progress-fill"></div></div>
+
+<nav class="sidebar">
+  <div class="sb-brand">
+    <svg width="100" height="36" viewBox="0 0 168 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="120" y="24" width="12" height="12" fill="white"/>
+      <path d="M156 0V48H168V60H132V48H144V12H132V0H156Z" fill="url(#paint0_radial_logo)"/>
+      <path d="M84 24H96V0H108V60H96V36H84V60H72V0H84V24Z" fill="white"/>
+      <path d="M60 0V60H48V12H36V60H24V12H12V60H0V0H60Z" fill="white"/>
+      <defs><radialGradient id="paint0_radial_logo" cx="0" cy="0" r="1" gradientTransform="matrix(36 60 -65.0006 6.77089 132 0)" gradientUnits="userSpaceOnUse"><stop stop-color="#FDDE3C"/><stop offset="1" stop-color="#FF5BFE"/></radialGradient></defs>
+    </svg>
+    <span style="color:var(--sg-coral)">Fast Mold Testing</span>
+    <small>Full Technical SEO Audit</small>
+  </div>
+  <div class="sb-sec">
+    <a class="sec-link" href="#hero"><span class="sec-num"></span>Top</a>
+    <a class="sec-link" href="#executive-summary"><span class="sec-num">01</span>Executive Summary</a>
+    <a class="sec-link" href="#search-visibility"><span class="sec-num">02</span>Search Visibility</a>
+    <ul class="sb-sub">
+      <li><a href="#gsc-keywords">Top Keywords</a></li>
+      <li><a href="#gsc-pages">Top Pages</a></li>
+      <li><a href="#traffic-channels">Traffic Channels</a></li>
+    </ul>
+    <a class="sec-link" href="#technical-seo"><span class="sec-num">03</span>Technical SEO</a>
+    <ul class="sb-sub">
+      <li><a href="#canonicalization">Canonicalization</a></li>
+      <li><a href="#soft-404s">Soft 404s</a></li>
+      <li><a href="#security">Security Headers</a></li>
+    </ul>
+    <a class="sec-link" href="#on-page-seo"><span class="sec-num">04</span>On-Page SEO</a>
+    <a class="sec-link" href="#content-quality"><span class="sec-num">05</span>Content Quality</a>
+    <a class="sec-link" href="#schema"><span class="sec-num">06</span>Schema & Structured Data</a>
+    <a class="sec-link" href="#ai-readiness"><span class="sec-num">07</span>AI Search Readiness</a>
+    <a class="sec-link" href="#action-plan"><span class="sec-num">08</span>Action Plan</a>
+  </div>
+</nav>
+
+<div class="main-content">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">MH1 Intelligence</div>
+    <h1><span class="g">Fast Mold Testing</span><br>Full Technical SEO Audit</h1>
+    <p class="sub">Comprehensive analysis of fastmoldtesting.com covering search visibility, technical health, content quality, schema markup, and AI search readiness.</p>
+    <p class="date">April 16, 2026 &mdash; Prepared by MH-1</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color:var(--color-orange)">51/100</div><div class="label">SEO Health Score</div></div>
+      <div class="hero-stat"><div class="num">329K</div><div class="label">Impressions (90d)</div></div>
+      <div class="hero-stat"><div class="num" style="color:var(--color-red)">0.21%</div><div class="label">Overall CTR</div></div>
+      <div class="hero-stat"><div class="num">281</div><div class="label">Indexed Pages</div></div>
+      <div class="hero-stat"><div class="num">9,629</div><div class="label">Ranking Keywords</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILT BY MH-1 -->
+<section class="built-by">
+  <svg width="80" height="28" viewBox="0 0 168 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="120" y="24" width="12" height="12" fill="#0A0A0A"/>
+    <path d="M156 0V48H168V60H132V48H144V12H132V0H156Z" fill="url(#paint0_radial_bm)"/>
+    <path d="M84 24H96V0H108V60H96V36H84V60H72V0H84V24Z" fill="#0A0A0A"/>
+    <path d="M60 0V60H48V12H36V60H24V12H12V60H0V0H60Z" fill="#0A0A0A"/>
+    <defs><radialGradient id="paint0_radial_bm" cx="0" cy="0" r="1" gradientTransform="matrix(36 60 -65.0006 6.77089 132 0)" gradientUnits="userSpaceOnUse"><stop stop-color="#FDDE3C"/><stop offset="1" stop-color="#FF5BFE"/></radialGradient></defs>
+  </svg>
+  <h2>Built by <span class="g">MH-1</span></h2>
+  <p class="bb-sub">AI Marketing Operations Engine</p>
+  <p class="bb-desc">This audit combines platform data from Google Search Console, Google Analytics 4, and live crawl analysis to deliver actionable insights grounded in real performance metrics.</p>
+  <div class="bb-stats">
+    <div class="bb-stat"><div class="bv">8</div><div class="bl">Sections</div></div>
+    <div class="bb-stat"><div class="bv">4</div><div class="bl">Data Sources</div></div>
+    <div class="bb-stat"><div class="bv">281</div><div class="bl">URLs Analyzed</div></div>
+    <div class="bb-stat"><div class="bv">9,629</div><div class="bl">Keywords Tracked</div></div>
+    <div class="bb-stat"><div class="bv">3</div><div class="bl">Specialist Audits</div></div>
+  </div>
+  <div class="bb-grid">
+    <div class="bb-card"><h4>Google Search Console</h4><p>90-day keyword rankings, impressions, clicks, CTR, page performance, and device breakdown data.</p></div>
+    <div class="bb-card"><h4>Google Analytics 4</h4><p>Traffic channels, page views, user engagement, conversion events, and device/geo segmentation.</p></div>
+    <div class="bb-card"><h4>Live Crawl Analysis</h4><p>Technical audit of robots.txt, sitemaps, security headers, canonical tags, schema markup, and page structure.</p></div>
+    <div class="bb-card"><h4>AI Visibility Analysis</h4><p>AI Overview presence, LLM citation check, competitor SERP analysis, and generative engine readiness assessment.</p></div>
+  </div>
+</section>
+
+<!-- SECTION 01: EXECUTIVE SUMMARY -->
+<section class="s" id="executive-summary">
+  <div class="c">
+    <span class="sl g">01 &mdash; Overview</span>
+    <h2 class="st">Executive Summary</h2>
+    <p class="ss">Overall SEO health score, critical issues, and quick wins for fastmoldtesting.com.</p>
+
+    <div style="text-align:center;margin-bottom:32px">
+      <div class="score-circle" style="background:linear-gradient(135deg,rgba(249,115,22,.15),rgba(239,68,68,.1))">
+        <div class="score-val" style="color:var(--color-orange)">51</div>
+        <div class="score-max">/ 100</div>
+      </div>
+      <p style="font-weight:700;font-size:18px;color:var(--color-orange)">Needs Significant Work</p>
+      <p style="color:var(--text-secondary);font-size:14px;margin-top:4px">Industry: Home Services / Environmental Testing &bull; Business Type: Two-Sided Marketplace</p>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:700;margin:32px 0 16px">Score Breakdown</h3>
+    <div class="kg">
+      <div class="kc"><div class="lb">Technical SEO</div><div class="vl" style="color:var(--color-orange)">62</div><div class="nt">Weight: 25%</div><div class="sb"><div style="width:62%;background:var(--color-orange)"></div></div></div>
+      <div class="kc"><div class="lb">Content Quality</div><div class="vl" style="color:var(--color-orange)">48</div><div class="nt">Weight: 25%</div><div class="sb"><div style="width:48%;background:var(--color-orange)"></div></div></div>
+      <div class="kc"><div class="lb">On-Page SEO</div><div class="vl" style="color:var(--color-orange)">55</div><div class="nt">Weight: 20%</div><div class="sb"><div style="width:55%;background:var(--color-orange)"></div></div></div>
+      <div class="kc"><div class="lb">Schema / Structured Data</div><div class="vl" style="color:var(--color-red)">30</div><div class="nt">Weight: 10%</div><div class="sb"><div style="width:30%;background:var(--color-red)"></div></div></div>
+      <div class="kc"><div class="lb">Performance (CWV)</div><div class="vl" style="color:var(--color-orange)">65</div><div class="nt">Weight: 10%</div><div class="sb"><div style="width:65%;background:var(--color-orange)"></div></div></div>
+      <div class="kc"><div class="lb">AI Search Readiness</div><div class="vl" style="color:var(--color-red)">28</div><div class="nt">Weight: 5%</div><div class="sb"><div style="width:28%;background:var(--color-red)"></div></div></div>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:700;margin:32px 0 16px">Top 5 Critical Issues</h3>
+    <div class="co co--d"><div class="ic">!</div><div><h4>CTR Crisis: 0.21% Overall Click-Through Rate</h4><p>329K impressions generating only 679 clicks in 90 days. Top keyword "mold inspection services" has 28,579 impressions and 1 click. Multiple page-1 keywords with zero clicks.</p></div></div>
+    <div class="co co--d"><div class="ic">!</div><div><h4>Trailing-Slash Canonicalization Splitting 310K+ Impressions</h4><p>20 city pages exist as both /city and /city/ variants in Google's index, splitting ranking signals. Sacramento alone has 42,427 impressions spread across duplicate URLs.</p></div></div>
+    <div class="co co--d"><div class="ic">!</div><div><h4>Indexable Soft 404s for Malformed URLs</h4><p>URLs with trailing parentheses (e.g., /los-angeles)) return HTTP 200 with an empty SPA shell and "index,follow" robots tag. These thin pages are being indexed.</p></div></div>
+    <div class="co co--d"><div class="ic">!</div><div><h4>Blog Content Not Server-Rendered</h4><p>Blog listing page schema declares zero posts ("blogPost":[]). Blog post links load dynamically via JavaScript, making them invisible to HTML-only crawlers.</p></div></div>
+    <div class="co co--d"><div class="ic">!</div><div><h4>Homepage Has Zero Links to City Pages</h4><p>51 city pages receive no internal link equity from the site's most authoritative page, severely limiting their ability to rank.</p></div></div>
+
+    <h3 style="font-size:18px;font-weight:700;margin:32px 0 16px">Top 5 Quick Wins</h3>
+    <div class="co co--ok"><div class="ic">&check;</div><div><h4>Fix Trailing-Slash Redirects in Netlify Config</h4><p>Add a single redirect rule to consolidate /city/ to /city. Reclaims ~310K split impressions across 20+ city pages.</p></div></div>
+    <div class="co co--ok"><div class="ic">&check;</div><div><h4>Return 404 for Unknown SPA Routes</h4><p>Configure Netlify fallback to return proper 404 status codes for unrecognized paths, preventing soft 404 indexing.</p></div></div>
+    <div class="co co--ok"><div class="ic">&check;</div><div><h4>Add FAQPage Schema to City Pages</h4><p>City pages already have 16-25 FAQ questions. Wrapping them in FAQPage schema can generate rich results in SERPs, dramatically improving CTR.</p></div></div>
+    <div class="co co--ok"><div class="ic">&check;</div><div><h4>Update Blog Meta Description from "Sacramento" to National</h4><p>The /blog page meta description still says "Sacramento's leading mold inspection service" &mdash; fixing this improves CTR for all non-Sacramento blog traffic.</p></div></div>
+    <div class="co co--ok"><div class="ic">&check;</div><div><h4>Add City Page Links to Homepage</h4><p>Add a "Service Areas" link section on the homepage linking to all 51 city pages. Immediate internal link equity distribution.</p></div></div>
+  </div>
+</section>
+
+<!-- SECTION 02: SEARCH VISIBILITY -->
+<section class="s" id="search-visibility">
+  <div class="c">
+    <span class="sl g">02 &mdash; Search Visibility</span>
+    <h2 class="st">Search Performance Overview</h2>
+    <p class="ss">Google Search Console and GA4 data for the last 90 days (Jan 16 &ndash; Apr 16, 2026).</p>
+
+    <div class="kg">
+      <div class="kc"><div class="lb">Total Impressions</div><div class="vl">329,209</div><div class="nt">90-day period</div></div>
+      <div class="kc"><div class="lb">Total Clicks</div><div class="vl" style="color:var(--color-red)">679</div><div class="nt">From organic search</div></div>
+      <div class="kc"><div class="lb">Overall CTR</div><div class="vl" style="color:var(--color-red)">0.21%</div><div class="nt">Industry avg: 2-5%</div></div>
+      <div class="kc"><div class="lb">Unique Keywords</div><div class="vl">9,629</div><div class="nt">Ranking queries</div></div>
+      <div class="kc"><div class="lb">Organic Sessions</div><div class="vl">2,881</div><div class="nt">GA4 (90 days)</div></div>
+      <div class="kc"><div class="lb">Organic Conversions</div><div class="vl" style="color:var(--color-green)">247</div><div class="nt">Key events from organic</div></div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">Device Breakdown (GSC)</h3>
+    <div class="kg" style="grid-template-columns:repeat(3,1fr)">
+      <div class="kc"><div class="lb">Desktop</div><div class="vl">227,563</div><div class="nt">366 clicks &bull; 0.16% CTR</div></div>
+      <div class="kc"><div class="lb">Mobile</div><div class="vl">101,354</div><div class="nt">309 clicks &bull; 0.30% CTR</div></div>
+      <div class="kc"><div class="lb">Tablet</div><div class="vl">292</div><div class="nt">4 clicks &bull; 1.37% CTR</div></div>
+    </div>
+
+    <div class="co co--w"><div class="ic">!</div><div><h4>Desktop CTR is 0.16% &mdash; Half of Mobile</h4><p>Desktop accounts for 69% of impressions but only 54% of clicks. Title tags and meta descriptions may be poorly optimized for desktop SERP display, or desktop rankings are lower-position.</p></div></div>
+
+    <h3 id="gsc-keywords" style="font-size:16px;font-weight:700;margin:32px 0 12px">Top Keywords by Impressions</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Keyword</th><th class="n">Impressions</th><th class="n">Clicks</th><th class="n">CTR</th><th class="n">Avg Position</th></tr></thead>
+        <tbody>
+          <tr><td>mold inspection services</td><td class="n">28,579</td><td class="n" style="color:var(--color-red)">1</td><td class="n" style="color:var(--color-red)">0.003%</td><td class="n">26.8</td></tr>
+          <tr><td>mold inspection</td><td class="n">20,561</td><td class="n" style="color:var(--color-red)">5</td><td class="n" style="color:var(--color-red)">0.02%</td><td class="n">25.5</td></tr>
+          <tr><td>mold inspection services near me</td><td class="n">11,877</td><td class="n" style="color:var(--color-red)">0</td><td class="n" style="color:var(--color-red)">0%</td><td class="n">24.2</td></tr>
+          <tr><td>mold testing</td><td class="n">11,219</td><td class="n" style="color:var(--color-red)">5</td><td class="n" style="color:var(--color-red)">0.04%</td><td class="n">27.4</td></tr>
+          <tr><td>mold inspection near me</td><td class="n">8,461</td><td class="n">12</td><td class="n" style="color:var(--color-red)">0.14%</td><td class="n">19.6</td></tr>
+          <tr><td>mold testing near me</td><td class="n">6,104</td><td class="n">19</td><td class="n" style="color:var(--color-red)">0.31%</td><td class="n">19.3</td></tr>
+          <tr><td>mold remediation nyc</td><td class="n">3,516</td><td class="n">1</td><td class="n" style="color:var(--color-red)">0.03%</td><td class="n">10.9</td></tr>
+          <tr><td>water testing near me</td><td class="n">3,216</td><td class="n" style="color:var(--color-red)">0</td><td class="n" style="color:var(--color-red)">0%</td><td class="n">1.6</td></tr>
+          <tr><td>mold remediation new york</td><td class="n">2,857</td><td class="n" style="color:var(--color-red)">0</td><td class="n" style="color:var(--color-red)">0%</td><td class="n">9.4</td></tr>
+          <tr><td>mold removal</td><td class="n">2,827</td><td class="n">1</td><td class="n" style="color:var(--color-red)">0.04%</td><td class="n">3.3</td></tr>
+          <tr><td>mold inspector</td><td class="n">2,463</td><td class="n">8</td><td class="n" style="color:var(--color-red)">0.32%</td><td class="n">27.2</td></tr>
+          <tr><td>water testing</td><td class="n">2,337</td><td class="n" style="color:var(--color-red)">0</td><td class="n" style="color:var(--color-red)">0%</td><td class="n">2.0</td></tr>
+          <tr><td>mold testing nyc</td><td class="n">1,090</td><td class="n">14</td><td class="n">1.28%</td><td class="n">6.3</td></tr>
+          <tr><td>mold inspection nyc</td><td class="n">1,082</td><td class="n">9</td><td class="n">0.83%</td><td class="n">10.2</td></tr>
+          <tr><td>mold testing seattle</td><td class="n">1,166</td><td class="n">9</td><td class="n">0.77%</td><td class="n">8.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="co co--d"><div class="ic">!</div><div><h4>Page-1 Keywords with Zero Clicks</h4><p>"Water testing near me" ranks position 1.6 with 3,216 impressions and <strong>zero clicks</strong>. "Mold remediation new york" at position 9.4 with 2,857 impressions and zero clicks. "Mold removal" at position 3.3 with 2,827 impressions and 1 click. These are intent-mismatch or SERP feature losses.</p></div></div>
+
+    <h3 id="gsc-pages" style="font-size:16px;font-weight:700;margin:32px 0 12px">Top Pages by Impressions (GSC)</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Page</th><th class="n">Impressions</th><th class="n">Clicks</th><th class="n">CTR</th><th class="n">Avg Position</th></tr></thead>
+        <tbody>
+          <tr><td>/new-york</td><td class="n">38,227</td><td class="n">79</td><td class="n" style="color:var(--color-red)">0.21%</td><td class="n">8.2</td></tr>
+          <tr><td>/sacramento</td><td class="n">25,721</td><td class="n">97</td><td class="n" style="color:var(--color-red)">0.38%</td><td class="n">15.5</td></tr>
+          <tr><td>/los-angeles</td><td class="n">19,743</td><td class="n">9</td><td class="n" style="color:var(--color-red)">0.05%</td><td class="n">22.5</td></tr>
+          <tr><td>/atlanta</td><td class="n">19,260</td><td class="n">35</td><td class="n" style="color:var(--color-red)">0.18%</td><td class="n">10.5</td></tr>
+          <tr><td>/ (homepage)</td><td class="n">17,140</td><td class="n">131</td><td class="n">0.76%</td><td class="n">23.0</td></tr>
+          <tr><td>/san-francisco</td><td class="n">16,931</td><td class="n">60</td><td class="n" style="color:var(--color-red)">0.35%</td><td class="n">15.6</td></tr>
+          <tr><td>/west-palm-beach</td><td class="n">14,965</td><td class="n">29</td><td class="n" style="color:var(--color-red)">0.19%</td><td class="n">7.8</td></tr>
+          <tr><td>/san-jose</td><td class="n">8,108</td><td class="n">38</td><td class="n">0.47%</td><td class="n">17.7</td></tr>
+          <tr><td>/seattle</td><td class="n">7,140</td><td class="n">22</td><td class="n" style="color:var(--color-red)">0.31%</td><td class="n">12.8</td></tr>
+          <tr><td>/denver</td><td class="n">5,203</td><td class="n">12</td><td class="n" style="color:var(--color-red)">0.23%</td><td class="n">17.9</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="traffic-channels" style="font-size:16px;font-weight:700;margin:32px 0 12px">Traffic Channels (GA4, 90 Days)</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Channel</th><th class="n">Sessions</th><th class="n">Users</th><th class="n">Engaged</th><th class="n">Engagement Rate</th><th class="n">Conversions</th></tr></thead>
+        <tbody>
+          <tr><td>Direct</td><td class="n">8,144</td><td class="n">6,704</td><td class="n">2,708</td><td class="n">37.4%</td><td class="n">520</td></tr>
+          <tr><td><strong>Organic Search</strong></td><td class="n"><strong>2,881</strong></td><td class="n"><strong>2,132</strong></td><td class="n"><strong>1,597</strong></td><td class="n" style="color:var(--color-green)"><strong>53.6%</strong></td><td class="n"><strong>247</strong></td></tr>
+          <tr><td>Paid Social</td><td class="n">1,434</td><td class="n">1,385</td><td class="n">332</td><td class="n" style="color:var(--color-red)">25.9%</td><td class="n">0</td></tr>
+          <tr><td>Referral</td><td class="n">987</td><td class="n">460</td><td class="n">624</td><td class="n" style="color:var(--color-green)">59.9%</td><td class="n">225</td></tr>
+          <tr><td>Paid Search</td><td class="n">339</td><td class="n">279</td><td class="n">174</td><td class="n">51.9%</td><td class="n">12</td></tr>
+          <tr><td>Organic Social</td><td class="n">302</td><td class="n">271</td><td class="n">117</td><td class="n">47.3%</td><td class="n">4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="co co--i"><div class="ic">i</div><div><h4>Organic Search Has Highest Engagement Quality</h4><p>At 53.6% engagement rate and 247 conversions, organic traffic converts 3x better than paid social (25.9%, 0 conversions). Investing in SEO will have outsized ROI compared to paid channels.</p></div></div>
+  </div>
+</section>
+
+<!-- SECTION 03: TECHNICAL SEO -->
+<section class="s" id="technical-seo">
+  <div class="c">
+    <span class="sl g">03 &mdash; Technical SEO</span>
+    <h2 class="st">Technical Health</h2>
+    <p class="ss">Crawlability, indexability, security, and infrastructure analysis.</p>
+
+    <div class="kg" style="grid-template-columns:repeat(3,1fr)">
+      <div class="kc"><div class="lb">Technical Score</div><div class="vl" style="color:var(--color-orange)">62/100</div><div class="nt">Needs improvement</div></div>
+      <div class="kc"><div class="lb">Hosting</div><div class="vl" style="font-size:18px">Netlify</div><div class="nt">Edge CDN &bull; HTTP/2</div></div>
+      <div class="kc"><div class="lb">SSL</div><div class="vl" style="color:var(--color-green);font-size:18px">Valid</div><div class="nt">Let's Encrypt &bull; Expires Jun 12</div></div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">Crawlability & Indexability</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Check</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>robots.txt</td><td><span class="tag tag-g">Pass</span></td><td>Properly configured. Blocks /dashboard, /users, /profile, /blog/create, /blog/edit, /report/view</td></tr>
+          <tr><td>XML Sitemap</td><td><span class="tag tag-g">Pass</span></td><td>281 URLs, well-organized with lastmod dates. All returning 200.</td></tr>
+          <tr><td>HTTPS</td><td><span class="tag tag-g">Pass</span></td><td>HTTP auto-redirects to HTTPS. HSTS enabled (max-age=31536000).</td></tr>
+          <tr><td>Viewport Tag</td><td><span class="tag tag-g">Pass</span></td><td>width=device-width, initial-scale=1.0 present on all pages</td></tr>
+          <tr><td>Canonical Tags</td><td><span class="tag tag-g">Pass</span></td><td>Present and correct on all key pages. Self-referencing canonicals.</td></tr>
+          <tr><td>Mixed Content</td><td><span class="tag tag-g">Pass</span></td><td>No HTTP resources loaded on HTTPS pages.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="canonicalization" style="font-size:16px;font-weight:700;margin:32px 0 12px">Trailing-Slash Canonicalization Issue</h3>
+    <div class="co co--d"><div class="ic">!</div><div><h4>Critical: 20 City Pages Have Duplicate URL Variants in Google's Index</h4><p>While the server correctly 301-redirects /city/ to /city, Google has indexed <strong>both versions</strong> and is splitting impression and click signals between them. This is diluting ranking power for your most valuable pages.</p></div></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Page (Combined)</th><th class="n">Combined Impressions</th><th class="n">Combined Clicks</th><th>URL Variants</th></tr></thead>
+        <tbody>
+          <tr><td>/sacramento</td><td class="n" style="color:var(--color-red)">42,427</td><td class="n">114</td><td>/sacramento + /sacramento/</td></tr>
+          <tr><td>/new-york</td><td class="n" style="color:var(--color-red)">41,809</td><td class="n">85</td><td>/new-york + /new-york/</td></tr>
+          <tr><td>/atlanta</td><td class="n">33,667</td><td class="n">40</td><td>/atlanta + /atlanta/</td></tr>
+          <tr><td>/los-angeles</td><td class="n">29,822</td><td class="n">9</td><td>/los-angeles + /los-angeles/</td></tr>
+          <tr><td>/san-francisco</td><td class="n">27,327</td><td class="n">69</td><td>/san-francisco + /san-francisco/</td></tr>
+          <tr><td>/west-palm-beach</td><td class="n">23,019</td><td class="n">33</td><td>/west-palm-beach + /west-palm-beach/</td></tr>
+          <tr><td>/seattle</td><td class="n">15,655</td><td class="n">22</td><td>/seattle + /seattle/</td></tr>
+          <tr><td>/jacksonville</td><td class="n">14,020</td><td class="n">12</td><td>/jacksonville + /jacksonville/</td></tr>
+          <tr><td>/san-jose</td><td class="n">11,082</td><td class="n">39</td><td>/san-jose + /san-jose/</td></tr>
+          <tr><td>/fresno</td><td class="n">8,888</td><td class="n">7</td><td>/fresno + /fresno/</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--text-muted);margin-top:8px">Total: 310K+ impressions across 20 pages are being split between duplicate URL variants. 10 additional pages (Houston, Orange County, Denver, Las Vegas, etc.) also affected.</p>
+
+    <h3 id="soft-404s" style="font-size:16px;font-weight:700;margin:32px 0 12px">Soft 404 Issue</h3>
+    <div class="co co--d"><div class="ic">!</div><div><h4>High: Malformed URLs Return Indexable Empty Pages</h4><p>URLs with trailing parentheses (e.g., <code>/los-angeles)</code> and <code>/mold-inspection-cost-by-city/)</code>) return HTTP 200 with a near-empty React SPA shell (~11 KB vs 150-211 KB for real pages). These pages have <code>meta robots: index, follow</code> and are being crawled &mdash; GA4 shows real traffic to these URLs.</p></div></div>
+
+    <div class="g2">
+      <div class="cd"><h4>What Happens</h4><p>Unknown routes hit the SPA fallback (index.html). React doesn't find a matching route, renders an empty shell with homepage title and generic meta tags. No canonical tag pointing to the correct URL.</p></div>
+      <div class="cd cd--hl"><h4>Fix Required</h4><p>Configure Netlify <code>_redirects</code> or <code>netlify.toml</code> to return 404 status for unmatched routes. Alternatively, add client-side <code>noindex</code> for unknown routes in the React app.</p></div>
+    </div>
+
+    <h3 id="security" style="font-size:16px;font-weight:700;margin:32px 0 12px">Security Headers</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Header</th><th>Status</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Strict-Transport-Security</td><td><span class="tag tag-g">Present</span></td><td>max-age=31536000</td></tr>
+          <tr><td>X-Content-Type-Options</td><td><span class="tag tag-r">Missing</span></td><td>&mdash;</td></tr>
+          <tr><td>X-Frame-Options</td><td><span class="tag tag-r">Missing</span></td><td>&mdash;</td></tr>
+          <tr><td>Content-Security-Policy</td><td><span class="tag tag-r">Missing</span></td><td>&mdash;</td></tr>
+          <tr><td>Referrer-Policy</td><td><span class="tag tag-r">Missing</span></td><td>&mdash;</td></tr>
+          <tr><td>Permissions-Policy</td><td><span class="tag tag-r">Missing</span></td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="co co--w"><div class="ic">!</div><div><h4>5 of 6 Security Headers Missing</h4><p>While not a direct ranking factor, missing headers expose the site to clickjacking/XSS risks and flag in security scanners that enterprise clients may use. Add via Netlify <code>_headers</code> file.</p></div></div>
+  </div>
+</section>
+
+<!-- SECTION 04: ON-PAGE SEO -->
+<section class="s" id="on-page-seo">
+  <div class="c">
+    <span class="sl g">04 &mdash; On-Page SEO</span>
+    <h2 class="st">On-Page Optimization</h2>
+    <p class="ss">Title tags, meta descriptions, heading structure, and internal linking analysis.</p>
+
+    <div class="kg">
+      <div class="kc"><div class="lb">On-Page Score</div><div class="vl" style="color:var(--color-orange)">55/100</div><div class="nt">Needs work</div></div>
+      <div class="kc"><div class="lb">Pages Audited</div><div class="vl">6</div><div class="nt">Key pages deep-dived</div></div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">Key Page Audit Results</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Page</th><th>Title</th><th>Meta Desc</th><th>H1</th><th>Canonical</th><th>OG Tags</th></tr></thead>
+        <tbody>
+          <tr><td>Homepage</td><td><span class="tag tag-g">OK</span> 71ch</td><td><span class="tag tag-o">Long</span> 216ch</td><td><span class="tag tag-r">2x H1</span></td><td><span class="tag tag-g">OK</span></td><td><span class="tag tag-g">OK</span></td></tr>
+          <tr><td>/new-york</td><td><span class="tag tag-g">OK</span> 62ch</td><td><span class="tag tag-g">OK</span> 156ch</td><td><span class="tag tag-r">2x H1</span></td><td><span class="tag tag-g">OK</span></td><td><span class="tag tag-g">OK</span></td></tr>
+          <tr><td>/san-francisco</td><td><span class="tag tag-o">Long</span> 77ch</td><td><span class="tag tag-o">Long</span> 180ch</td><td><span class="tag tag-r">2x H1</span></td><td><span class="tag tag-g">OK</span></td><td><span class="tag tag-g">OK</span></td></tr>
+          <tr><td>/about</td><td><span class="tag tag-g">OK</span> 53ch</td><td><span class="tag tag-g">OK</span> 143ch</td><td><span class="tag tag-g">OK</span></td><td><span class="tag tag-g">OK</span></td><td><span class="tag tag-g">OK</span></td></tr>
+          <tr><td>/blog</td><td><span class="tag tag-g">OK</span> 72ch</td><td><span class="tag tag-r">Wrong</span></td><td><span class="tag tag-g">OK</span></td><td><span class="tag tag-g">OK</span></td><td><span class="tag tag-r">Wrong</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">Issues Found</h3>
+    <div class="co co--d"><div class="ic">!</div><div><h4>Duplicate H1 Tags on Homepage + All City Pages</h4><p>Template produces two H1 elements per page. This is a template-level bug that affects 50+ pages. Fix once in the React component to fix everywhere.</p></div></div>
+    <div class="co co--d"><div class="ic">!</div><div><h4>Blog Meta Description References "Sacramento"</h4><p>The /blog page meta description and OG description both say "Sacramento's leading mold inspection service." This is inaccurate for a national 42-city service and hurts CTR for non-Sacramento traffic.</p></div></div>
+    <div class="co co--w"><div class="ic">!</div><div><h4>Homepage Meta Description Too Long (216 chars)</h4><p>Google typically displays 155-160 characters. The key differentiator ("No remediation conflict of interest") appears at the end and gets truncated. Move it earlier.</p></div></div>
+    <div class="co co--w"><div class="ic">!</div><div><h4>Homepage Keywords Meta Targets Only Sacramento/SF</h4><p>While the keywords meta tag has minimal ranking impact, it signals to crawlers that the site is regional rather than national. Update or remove.</p></div></div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">Internal Linking</h3>
+    <div class="co co--d"><div class="ic">!</div><div><h4>Critical: Homepage Links to Zero City Pages</h4><p>The homepage has links to /about, /blog, /mold-inspection-cost-by-city, /referral-program, /diy-testing, /partner-program, and /advertise. But <strong>none of the 51 city pages</strong> receive a direct link from the homepage, despite being the site's highest-value SEO assets.</p></div></div>
+    <div class="co co--w"><div class="ic">!</div><div><h4>Blog Posts Have Poor Cross-Linking</h4><p>Most blog posts link only to navigation pages. City-specific posts should link to their corresponding city landing page and related articles to build topical clusters.</p></div></div>
+  </div>
+</section>
+
+<!-- SECTION 05: CONTENT QUALITY -->
+<section class="s" id="content-quality">
+  <div class="c">
+    <span class="sl g">05 &mdash; Content Quality</span>
+    <h2 class="st">Content & E-E-A-T Analysis</h2>
+    <p class="ss">Content depth, expertise signals, and content gap assessment.</p>
+
+    <div class="kg">
+      <div class="kc"><div class="lb">Content Score</div><div class="vl" style="color:var(--color-orange)">48/100</div><div class="nt">Below average</div></div>
+      <div class="kc"><div class="lb">Total URLs</div><div class="vl">281</div><div class="nt">In sitemap</div></div>
+      <div class="kc"><div class="lb">City Pages</div><div class="vl">42</div><div class="nt">Location pages</div></div>
+      <div class="kc"><div class="lb">Blog Posts</div><div class="vl">231</div><div class="nt">Content articles</div></div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">Page Content Depth</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Page Type</th><th>Avg Word Count</th><th>E-E-A-T Rating</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Homepage</td><td class="n">~2,400</td><td><span class="tag tag-g">Strong</span></td><td>Good depth. Certs, testimonials, FAQ, process steps.</td></tr>
+          <tr><td>City Pages (NY, SF)</td><td class="n">~2,800</td><td><span class="tag tag-g">Strong</span></td><td>Local content, named inspectors, neighborhood coverage, FAQs.</td></tr>
+          <tr><td>About Page</td><td class="n" style="color:var(--color-red)">~500</td><td><span class="tag tag-r">Weak</span></td><td>Critically thin. 8 team members listed but no narrative depth.</td></tr>
+          <tr><td>Blog Posts (avg)</td><td class="n">~1,500</td><td><span class="tag tag-o">Mixed</span></td><td>NYC articles strong; others lack depth and author bios.</td></tr>
+          <tr><td>Blog Listing</td><td class="n" style="color:var(--color-red)">~150</td><td><span class="tag tag-r">Failing</span></td><td>Dynamic-only content. Empty schema. Not server-rendered.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">E-E-A-T Strengths</h3>
+    <div class="g2">
+      <div class="cd"><h4 style="color:var(--color-green)">Strong Signals</h4>
+        <ul style="font-size:14px;color:var(--text-secondary);padding-left:16px;margin-top:8px">
+          <li>ASTM, AIHA-EMPAT, InterNACHI, PAT certifications</li>
+          <li>Berkeley SkyDeck accelerator association</li>
+          <li>On-staff microbiologist</li>
+          <li>Named inspectors with real photos and credentials</li>
+          <li>Client testimonials with dates</li>
+          <li>"Conflict-free" inspection-only model</li>
+        </ul>
+      </div>
+      <div class="cd"><h4 style="color:var(--color-red)">Weak Signals</h4>
+        <ul style="font-size:14px;color:var(--text-secondary);padding-left:16px;margin-top:8px">
+          <li>About page critically thin (~500 words)</li>
+          <li>No author bios or credential links on blog posts</li>
+          <li>No case studies despite having a "Case Studies" category</li>
+          <li>No founding story or company history narrative</li>
+          <li>Blog meta references only "Sacramento" (regional positioning)</li>
+          <li>No press/media page linking to coverage</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">Content Gaps</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Missing Content</th><th>Priority</th><th>Opportunity</th></tr></thead>
+        <tbody>
+          <tr><td>Dedicated mold inspection cost/pricing page</td><td><span class="tag tag-r">Critical</span></td><td>"Mold inspection cost" queries go to Angi/HomeGuide. No FMT content targets this.</td></tr>
+          <tr><td>Service-specific landing pages (commercial, real estate, post-remediation)</td><td><span class="tag tag-r">Critical</span></td><td>Only /diy-testing has its own page. 3 major services lack dedicated pages.</td></tr>
+          <tr><td>Case studies with real outcomes</td><td><span class="tag tag-r">Critical</span></td><td>Category exists but appears empty. Real case studies would dramatically boost E-E-A-T.</td></tr>
+          <tr><td>Hub/pillar content pages</td><td><span class="tag tag-o">High</span></td><td>No topical cluster architecture. National pillar pages needed for "mold testing" and "tenant rights".</td></tr>
+          <tr><td>"How to prepare for mold inspection" guide</td><td><span class="tag tag-o">High</span></td><td>High-intent informational query with no coverage.</td></tr>
+          <tr><td>Mold glossary / education hub</td><td><span class="tag tag-b">Medium</span></td><td>"What is black mold," "types of mold," "mold vs mildew" queries uncovered.</td></tr>
+          <tr><td>Reviews/testimonials hub page</td><td><span class="tag tag-b">Medium</span></td><td>Reviews scattered across city pages. No central "fast mold testing reviews" target.</td></tr>
+          <tr><td>Video content pages</td><td><span class="tag tag-b">Medium</span></td><td>YouTube channel exists but no video embeds or VideoObject schema on site.</td></tr>
+          <tr><td>City pages for Portland, Minneapolis, Detroit, Charlotte, Nashville, etc.</td><td><span class="tag tag-b">Medium</span></td><td>Major US metros missing from the 42-city portfolio.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 06: SCHEMA -->
+<section class="s" id="schema">
+  <div class="c">
+    <span class="sl g">06 &mdash; Schema & Structured Data</span>
+    <h2 class="st">Structured Data Audit</h2>
+    <p class="ss">JSON-LD schema markup analysis and opportunities.</p>
+
+    <div class="kg">
+      <div class="kc"><div class="lb">Schema Score</div><div class="vl" style="color:var(--color-red)">30/100</div><div class="nt">Major gaps</div></div>
+      <div class="kc"><div class="lb">Schema Types Found</div><div class="vl">5</div><div class="nt">Organization, LocalBusiness, FAQPage, BlogPosting, BreadcrumbList</div></div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">Current Implementation</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Page Type</th><th>Schema Present</th><th>Issues</th></tr></thead>
+        <tbody>
+          <tr><td>Homepage</td><td>Organization + BreadcrumbList</td><td><span class="tag tag-r">Missing</span> WebSite, Service, FAQPage schemas</td></tr>
+          <tr><td>City Pages</td><td>LocalBusiness + FAQPage + BreadcrumbList</td><td><span class="tag tag-o">Issues</span> Empty Offer objects, wrong areaServed types, inconsistent capitalization</td></tr>
+          <tr><td>About Page</td><td>BreadcrumbList only</td><td><span class="tag tag-r">Missing</span> Organization, Person schemas for 8 team members</td></tr>
+          <tr><td>Blog Listing</td><td>Blog + BreadcrumbList</td><td><span class="tag tag-r">Broken</span> blogPost array is empty []</td></tr>
+          <tr><td>Blog Posts</td><td>BlogPosting + BreadcrumbList</td><td><span class="tag tag-o">Issues</span> dateModified uses Firestore format, author lacks @id/url/sameAs</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">Critical Schema Issues</h3>
+    <div class="co co--d"><div class="ic">!</div><div><h4>Blog Schema Declares Zero Posts</h4><p>The /blog page Blog schema includes <code>"blogPost": []</code> &mdash; an empty array. This actively tells search engines the blog has no content, contradicting the 231 articles in the sitemap.</p></div></div>
+    <div class="co co--d"><div class="ic">!</div><div><h4>dateModified Uses Firestore Timestamp Format</h4><p>At least some blog posts have <code>dateModified: {"_seconds": 1775961800, "_nanoseconds": 619000000}</code> instead of ISO 8601. Google cannot parse this and ignores the field.</p></div></div>
+    <div class="co co--d"><div class="ic">!</div><div><h4>No FAQPage Schema on Homepage</h4><p>The homepage has a "Common Questions" section with multiple Q&As but no FAQPage schema to generate rich results in SERPs.</p></div></div>
+    <div class="co co--w"><div class="ic">!</div><div><h4>City Page Service Schema Has Empty Offers</h4><p>City pages declare Service objects within hasOfferCatalog but the Offer objects are empty (no price/priceRange). Google may flag as incomplete markup.</p></div></div>
+    <div class="co co--w"><div class="ic">!</div><div><h4>NY BBB sameAs Points to CA/San Francisco</h4><p>The New York city page schema has a BBB sameAs URL pointing to the California/San Francisco BBB listing instead of the New York one.</p></div></div>
+    <div class="co co--w"><div class="ic">!</div><div><h4>AggregateRating Duplicated Across Cities</h4><p>Both NY and SF pages show identical ratingCount: 261 and ratingValue: 4.9. If these are global counts shown as local ratings, this may violate Google's review schema guidelines.</p></div></div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">Missing Schema Opportunities</h3>
+    <div class="g2">
+      <div class="cd"><h4>Homepage</h4>
+        <ul style="font-size:14px;color:var(--text-secondary);padding-left:16px;margin-top:8px">
+          <li><strong>WebSite</strong> &mdash; enables sitelinks search box</li>
+          <li><strong>Service</strong> &mdash; for each service type</li>
+          <li><strong>FAQPage</strong> &mdash; for "Common Questions" section</li>
+        </ul>
+      </div>
+      <div class="cd"><h4>About Page</h4>
+        <ul style="font-size:14px;color:var(--text-secondary);padding-left:16px;margin-top:8px">
+          <li><strong>Organization</strong> &mdash; canonical entity with full details</li>
+          <li><strong>Person</strong> &mdash; for 8 named team members</li>
+          <li><strong>AboutPage</strong> &mdash; page-level type</li>
+        </ul>
+      </div>
+      <div class="cd"><h4>Blog Posts</h4>
+        <ul style="font-size:14px;color:var(--text-secondary);padding-left:16px;margin-top:8px">
+          <li><strong>Author @id/url</strong> &mdash; for authorship signals</li>
+          <li><strong>Fix dateModified</strong> &mdash; ISO 8601 format</li>
+          <li><strong>VideoObject</strong> &mdash; when video content exists</li>
+        </ul>
+      </div>
+      <div class="cd"><h4>City Pages</h4>
+        <ul style="font-size:14px;color:var(--text-secondary);padding-left:16px;margin-top:8px">
+          <li><strong>Fix areaServed types</strong> &mdash; Place, not City for neighborhoods</li>
+          <li><strong>Add priceRange</strong> &mdash; to Service/Offer objects</li>
+          <li><strong>Fix BBB sameAs</strong> &mdash; correct state per city</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 07: AI READINESS -->
+<section class="s" id="ai-readiness">
+  <div class="c">
+    <span class="sl g">07 &mdash; AI Search Readiness</span>
+    <h2 class="st">Generative Engine Optimization (GEO)</h2>
+    <p class="ss">AI Overview presence, LLM citations, and readiness for generative search.</p>
+
+    <div class="kg">
+      <div class="kc"><div class="lb">GEO Score</div><div class="vl" style="color:var(--color-red)">28/100</div><div class="nt">Critical gaps</div></div>
+      <div class="kc"><div class="lb">AI Overview Appearances</div><div class="vl" style="color:var(--color-red)">0/6</div><div class="nt">Target queries tested</div></div>
+      <div class="kc"><div class="lb">LLM Citations</div><div class="vl" style="color:var(--color-red)">None</div><div class="nt">ChatGPT / Perplexity / Gemini</div></div>
+      <div class="kc"><div class="lb">Knowledge Panel</div><div class="vl" style="color:var(--color-red)">None</div><div class="nt">No entity in knowledge graph</div></div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">AI Overview / SERP Presence</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Query Tested</th><th>FMT in AI Overview?</th><th>Who Appears Instead</th></tr></thead>
+        <tbody>
+          <tr><td>mold inspection near me</td><td><span class="tag tag-r">No</span></td><td>Yelp, Thumbtack, MI&T (local pack dominates)</td></tr>
+          <tr><td>mold testing cost</td><td><span class="tag tag-r">No</span></td><td>Angi, HomeGuide, Fixr.com</td></tr>
+          <tr><td>how much does mold inspection cost</td><td><span class="tag tag-r">No</span></td><td>Angi, Molekule, MI&T</td></tr>
+          <tr><td>best mold testing company</td><td><span class="tag tag-r">No</span></td><td>BBB, Yelp, Angi, InterNACHI</td></tr>
+          <tr><td>mold inspection san francisco</td><td><span class="tag tag-r">No</span></td><td>Bay Area Mold Pros, A-1 Certified, Mold Inspection Sciences</td></tr>
+          <tr><td>mold testing atlanta</td><td><span class="tag tag-o">Bottom</span></td><td>SafeAir, Atlanta Mold Testing dominate; FMT at position ~10</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">Competitor Comparison</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Competitor</th><th>Strengths Over FMT</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Mold Inspection & Testing (MI&T)</strong></td><td>National footprint, WSJ mention, full NAP with street addresses, strong Yelp/Google presence</td></tr>
+          <tr><td><strong>Angi</strong></td><td>Dominates cost/pricing queries with structured data tables and year-stamped content</td></tr>
+          <tr><td><strong>Bay Area Mold Pros</strong></td><td>56 Yelp reviews, 1,113 photos, 40+ years experience. Dominates SF local pack.</td></tr>
+          <tr><td><strong>Mold Inspection Sciences</strong></td><td>20+ years, 19 metros, 128+ reviews, CIRS protocol. Strong named expert E-E-A-T.</td></tr>
+          <tr><td><strong>SafeAir (Atlanta)</strong></td><td>156 reviews at 5.0 stars, ACAC certification. Dominates Atlanta queries on review volume alone.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 12px">AI Citability Scorecard</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Factor</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>llms.txt File</td><td><span class="tag tag-r">Missing</span></td><td>Returns 301 redirect to homepage. No LLM-specific content.</td></tr>
+          <tr><td>Schema Markup</td><td><span class="tag tag-r">Incomplete</span></td><td>Homepage missing FAQPage, Service, WebSite. Blog schema broken.</td></tr>
+          <tr><td>FAQ Structure</td><td><span class="tag tag-o">Partial</span></td><td>19+ FAQs on city pages but may be JS-only rendered (not in initial HTML).</td></tr>
+          <tr><td>Factual Claims</td><td><span class="tag tag-o">Moderate</span></td><td>$250 starting price, 2-5 day results, certifications. Buried in marketing copy.</td></tr>
+          <tr><td>Passage Citability</td><td><span class="tag tag-r">Weak</span></td><td>Marketing/persuasion tone, not encyclopedic. No "X is Y" definition statements.</td></tr>
+          <tr><td>Pricing Transparency</td><td><span class="tag tag-r">Weak</span></td><td>"$250 starting" mentioned once. No cost guide, no comparison tables.</td></tr>
+          <tr><td>Content Volume</td><td><span class="tag tag-g">Strong</span></td><td>281 URLs, 42 city pages, 231 blog posts is a solid base.</td></tr>
+          <tr><td>Third-Party Reviews</td><td><span class="tag tag-r">Low</span></td><td>Competitors have 56-156 reviews. FMT review count per city unknown/low.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="co co--i"><div class="ic">i</div><div><h4>Competitive Opportunity: Schema is Wide Open</h4><p>None of the top 5 competitors implement strong structured data either. FMT can leapfrog all of them by being first to properly implement LocalBusiness, FAQPage, and Service schema across city pages.</p></div></div>
+  </div>
+</section>
+
+<!-- SECTION 08: ACTION PLAN -->
+<section class="s" id="action-plan">
+  <div class="c">
+    <span class="sl g">08 &mdash; Action Plan</span>
+    <h2 class="st">Prioritized Recommendations</h2>
+    <p class="ss">Fixes ordered by impact. Critical issues first, then high-impact opportunities.</p>
+
+    <h3 style="font-size:16px;font-weight:700;margin:24px 0 16px;color:var(--color-red)">Critical &mdash; Fix Immediately</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>#</th><th>Action</th><th>Impact</th><th>Effort</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td><strong>Fix trailing-slash canonicalization in Google's index.</strong> While server redirects are working, submit both URL variants in GSC URL Inspection tool and request re-indexing of the canonical version. Consider a sitemap re-submission.</td><td>Reclaims 310K+ split impressions across 20 pages</td><td>Low</td></tr>
+          <tr><td class="n">2</td><td><strong>Return proper 404 status for unknown SPA routes.</strong> Configure Netlify <code>_redirects</code> or add client-side noindex for unmatched routes. Prevents indexation of empty shell pages.</td><td>Stops crawl budget waste on thin indexable pages</td><td>Low</td></tr>
+          <tr><td class="n">3</td><td><strong>Fix duplicate H1 tags across all city page templates.</strong> Template-level fix in React component. Should produce exactly one H1 per page.</td><td>Fixes 50+ pages with a single template change</td><td>Low</td></tr>
+          <tr><td class="n">4</td><td><strong>Fix blog listing page SSR.</strong> Ensure blog post links are server-rendered in HTML (not JS-only). Fix Blog schema to populate blogPost array with recent posts.</td><td>Makes 231 blog posts discoverable to crawlers</td><td>Medium</td></tr>
+          <tr><td class="n">5</td><td><strong>Fix dateModified Firestore timestamp format in blog schema.</strong> Convert Firestore <code>_seconds/_nanoseconds</code> to ISO 8601 format before injecting into JSON-LD.</td><td>Enables Google to track content freshness</td><td>Low</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 16px;color:var(--color-orange)">High Priority &mdash; Fix Within 2 Weeks</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>#</th><th>Action</th><th>Impact</th><th>Effort</th></tr></thead>
+        <tbody>
+          <tr><td class="n">6</td><td><strong>Add city page links to homepage.</strong> Create a "Service Areas" section linking to all 51 city pages. This is the single highest-impact internal linking fix.</td><td>Distributes homepage authority to top revenue pages</td><td>Low</td></tr>
+          <tr><td class="n">7</td><td><strong>Add FAQPage schema to homepage and all city pages.</strong> City pages already have 16-25 FAQ questions. Homepage has a "Common Questions" section. Wrap in proper schema.</td><td>Enables FAQ rich results, potentially doubling CTR</td><td>Medium</td></tr>
+          <tr><td class="n">8</td><td><strong>Update blog meta description from "Sacramento" to national positioning.</strong> Also update the OG description. Reflects actual 42-city service area.</td><td>Improves CTR for non-Sacramento blog traffic</td><td>Low</td></tr>
+          <tr><td class="n">9</td><td><strong>Create a dedicated "Mold Inspection Cost" guide page.</strong> Target "how much does mold inspection cost" and "mold testing cost" queries with tables, size-based pricing, city breakdowns, and FAQPage schema.</td><td>Captures featured snippets for high-intent pricing queries currently going to Angi/HomeGuide</td><td>Medium</td></tr>
+          <tr><td class="n">10</td><td><strong>Add WebSite, Service, and Organization schema to homepage.</strong> WebSite enables sitelinks search box. Service schema describes each service type. Complete the Organization entity.</td><td>Rich result eligibility, knowledge panel foundation</td><td>Medium</td></tr>
+          <tr><td class="n">11</td><td><strong>Expand About page to 1,500+ words.</strong> Add founding story, company history, mission, statistics (inspections completed, cities served), press mentions, and Person schema for all 8 team members.</td><td>Dramatically strengthens E-E-A-T signals</td><td>Medium</td></tr>
+          <tr><td class="n">12</td><td><strong>Fix city page schema issues.</strong> Correct areaServed types (Place not City for neighborhoods), fix NY BBB sameAs URL, add priceRange to Service/Offer objects, and use per-city review counts.</td><td>Prevents schema warnings, improves local search signals</td><td>Medium</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 16px;color:var(--color-blue)">Medium Priority &mdash; Fix Within 1 Month</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>#</th><th>Action</th><th>Impact</th><th>Effort</th></tr></thead>
+        <tbody>
+          <tr><td class="n">13</td><td><strong>Create service-specific landing pages</strong> for Commercial Mold Testing, Real Estate Inspection, and Post-Remediation Verification. Currently only /diy-testing has its own page.</td><td>Captures service-specific long-tail queries</td><td>High</td></tr>
+          <tr><td class="n">14</td><td><strong>Create an llms.txt file</strong> with company identity, credentials, service descriptions, pricing, and citation guidance. Follow the emerging standard.</td><td>First-mover advantage in AI citation</td><td>Low</td></tr>
+          <tr><td class="n">15</td><td><strong>Add author bios and credential links to all blog posts.</strong> Create author profile pages. Add Person schema with @id, url, and sameAs.</td><td>Strengthens authorship signals for E-E-A-T</td><td>Medium</td></tr>
+          <tr><td class="n">16</td><td><strong>Add security headers</strong> via Netlify _headers file: X-Content-Type-Options, X-Frame-Options, CSP, Referrer-Policy, Permissions-Policy.</td><td>Security hardening, enterprise client trust</td><td>Low</td></tr>
+          <tr><td class="n">17</td><td><strong>Publish real case studies</strong> with before/after data, lab results, outcomes, and customer quotes. Target the empty "Case Studies" blog category.</td><td>Major E-E-A-T boost, conversion content</td><td>High</td></tr>
+          <tr><td class="n">18</td><td><strong>Build hub-and-spoke content architecture.</strong> Create national pillar pages for "mold testing," "mold inspection," and "tenant rights" that link to city-specific articles.</td><td>Topical authority signals, internal link structure</td><td>High</td></tr>
+          <tr><td class="n">19</td><td><strong>Rewrite key content passages for AI citability.</strong> Replace marketing copy with encyclopedic, extractable statements. Add definition paragraphs, comparison tables, and "X is Y" statements.</td><td>Improves AI citation eligibility</td><td>Medium</td></tr>
+          <tr><td class="n">20</td><td><strong>Build Google Knowledge Panel.</strong> Create Wikidata entity, ensure consistent NAP across directories, add sameAs schema, publish Crunchbase profile.</td><td>Brand SERP presence, trust signals</td><td>Medium</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:32px 0 16px;color:var(--color-green)">Low Priority &mdash; Backlog</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>#</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td class="n">21</td><td>Add HSTS includeSubDomains and preload directives</td></tr>
+          <tr><td class="n">22</td><td>Shorten homepage meta description to under 160 chars (move differentiator earlier)</td></tr>
+          <tr><td class="n">23</td><td>Add Google Maps embed to city pages</td></tr>
+          <tr><td class="n">24</td><td>Create neighborhood sub-pages for competitive markets (NYC boroughs, SF districts)</td></tr>
+          <tr><td class="n">25</td><td>Add city pages for Portland, Minneapolis, Detroit, Charlotte, Nashville, Columbus</td></tr>
+          <tr><td class="n">26</td><td>Publish full street addresses on all city pages (not partial)</td></tr>
+          <tr><td class="n">27</td><td>Embed video content and add VideoObject schema</td></tr>
+          <tr><td class="n">28</td><td>Build Reddit/forum presence for brand mention signals</td></tr>
+          <tr><td class="n">29</td><td>Create centralized reviews/testimonials hub page</td></tr>
+          <tr><td class="n">30</td><td>Implement systematic post-inspection review request flow targeting Google Business and Yelp</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:40px;padding:24px;background:var(--bg-surface);border-radius:12px;border:2px solid var(--sg-coral);text-align:center">
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:8px">Projected Impact</h3>
+      <p style="color:var(--text-secondary);font-size:15px;margin-bottom:24px">Completing Critical + High Priority items (1-12) within 2 weeks should:</p>
+      <div class="kg" style="max-width:600px;margin:0 auto">
+        <div class="kc"><div class="lb">CTR Target</div><div class="vl" style="color:var(--color-green)">1.5-3%</div><div class="nt">Up from 0.21%</div></div>
+        <div class="kc"><div class="lb">Monthly Clicks</div><div class="vl" style="color:var(--color-green)">1,600-3,300</div><div class="nt">Up from ~226/mo</div></div>
+        <div class="kc"><div class="lb">SEO Score</div><div class="vl" style="color:var(--color-green)">72-78</div><div class="nt">Up from 51</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a href="#hero" class="back-to-top">&uarr; Back to Top</a>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <svg width="80" height="28" viewBox="0 0 168 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:16px">
+    <rect x="120" y="24" width="12" height="12" fill="white"/>
+    <path d="M156 0V48H168V60H132V48H144V12H132V0H156Z" fill="url(#paint0_radial_ft)"/>
+    <path d="M84 24H96V0H108V60H96V36H84V60H72V0H84V24Z" fill="white"/>
+    <path d="M60 0V60H48V12H36V60H24V12H12V60H0V0H60Z" fill="white"/>
+    <defs><radialGradient id="paint0_radial_ft" cx="0" cy="0" r="1" gradientTransform="matrix(36 60 -65.0006 6.77089 132 0)" gradientUnits="userSpaceOnUse"><stop stop-color="#FDDE3C"/><stop offset="1" stop-color="#FF5BFE"/></radialGradient></defs>
+  </svg>
+  <p style="color:rgba(255,255,255,.7)">Fast Mold Testing &mdash; Full Technical SEO Audit</p>
+  <p>Generated April 16, 2026</p>
+  <p>Prepared by <span class="g">MH-1</span></p>
+</footer>
+
+</div>
+
+<script>
+const hamburger=document.querySelector('.hamburger');
+const sidebar=document.querySelector('.sidebar');
+const overlay=document.querySelector('.sidebar-overlay');
+function toggleSidebar(){sidebar.classList.toggle('open');hamburger.classList.toggle('open');overlay.classList.toggle('open')}
+hamburger.addEventListener('click',toggleSidebar);
+overlay.addEventListener('click',toggleSidebar);
+sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<=1024){sidebar.classList.remove('open');hamburger.classList.remove('open');overlay.classList.remove('open')}}));
+const progressFill=document.querySelector('.progress-fill');
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;progressFill.style.width=(h>0?((window.scrollY/h)*100):0)+'%'},{passive:true});
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.sidebar a.sec-link');
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const id=e.target.id;navLinks.forEach(l=>{l.classList.toggle('active',l.getAttribute('href')==='#'+id)})}})},{rootMargin:'-20% 0px -70% 0px',threshold:0});
+sections.forEach(s=>observer.observe(s));
+const fadeEls=document.querySelectorAll('.s');
+const fadeObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('fade-in','visible');fadeObs.unobserve(e.target)}})},{threshold:0.05});
+fadeEls.forEach(el=>{el.classList.add('fade-in');fadeObs.observe(el)});
+</script>
+</body>
+</html>
